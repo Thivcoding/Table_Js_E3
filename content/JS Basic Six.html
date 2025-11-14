@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Table with thead, tbody, and tfoot</title>
+  <link rel="stylesheet" href="../style/table.css">
+</head>
+<body>
+  <h1>User List</h1>
+  <div id="tableContainer"></div>
+  <script>
+    // ១. បង្កើតធាតុតារាង table, ធាតុក្បាលតារាង thead, ធាតុតួតារាង tbody, ជើងតារាង tfoot ហើយតាងដោយអថេរ។
+    // thead = table header, tbody = table body, tfoot = table footer។
+    const table = document.createElement("table")
+    const thead = document.createElement("thead")
+    const tbody = document.createElement("tbody")
+    const tfoot = document.createElement("tfoot")
+
+    // ២ ថែមអរថេរធាតុ thead , tbody , និង​ tfoot ជាកូនរបស់អថេរធាតុ table
+    table.appendChild(thead)
+    table.appendChild(tbody)
+    table.appendChild(tfoot)
+
+    // ៣ ថែមអរថេរធាតុ table ជាកូនរបស់អថេរធាតុ TableContainer
+    document.getElementById("tableContainer").appendChild(table)
+    
+    // ៤ បង្កើតធាតុ tr(table row) ហើយតាងដោយអរថេរ headerRow
+    const headerRow = document.createElement("tr")
+
+    // ៤.១ បង្កើតអឺរ៉េ columnNames ផ្ទុកឈ្មោះជួរឈរ ទី១ ទី២ ទី៣
+    const columnNames = ["Name","Age","Email"];
+
+    //  របៀបសរសេរ foreach ជាមួយអឺរ៉េ
+    //  អឺរ៉េ.foreach(ធាតុនៃអឺរ៉េ => {
+        // ...ធាតុនៃអឺរ៉េ...
+    // })
+    
+    columnNames.forEach((columnNames)=>{
+      /*​៤.២ បង្កើតធាតុ th(table header cell ក្រឡាក្បាលតារាង ) និង តាងដោយអរថេរ th */
+      const th = document.createElement('th')
+
+      /*​៤.៣ យកទិន្នន័យពីធាតុនៃអឺរ៉េដាក់ក្នុងក្រឡាក្បាលតារាង */
+      th.innerText = columnNames;
+      
+      /*​៤.៤ ថែមអរថេរធាតុ th ជាកូនរបស់អរថេរធាតុ headerRow */
+      headerRow.appendChild(th)
+      
+    })
+    
+    /*​៤.៥ ថែមអរថេរធាតុ headerRow ជាកូនរបស់អរថេរធាតុ thead */
+    thead.appendChild(headerRow)
+
+    // ៥. បង្កើត array of object ឈ្មោះ users និងផ្ទុកព័ត៌មានអ្នកប្រើប្រាំនាក់។
+    const users = [
+      { name: "An Pin", age: 22, email: "an.pin@email.com" },
+      { name: "In Davy", age: 21, email: "in.davy@email.com" },
+      { name: "Y Phally", age: 22, email: "y.Phally@email.com" },
+      { name: "Ly Sokha", age: 22, email: "ly.Sokha@email.com" },
+      { name: "Kha Narim", age: 22, email: "kha.narim@email.com" }
+    ];
+
+    // ៦. បង្កើតធាតុ tr និងធាតុ td ដាក់ក្នុងធាតុ tfoot
+    const footerRow = document.createElement("tr");
+    const footerCell = document.createElement("td");
+
+    // ៦.១ ក្រឡាទិន្នន័យពង្រីកកាត់ពីជួរឈរ
+    footerCell.colSpan = 3; // one cell spans across 3 columns
+
+    // យកចំនួន users និងបង្ហាញ "Total Users"
+    footerCell.innerText = `Total Users: ${users.length}`;
+
+    // ៦.២ ថែម footerCell ទៅក្នុង footerRow
+    footerRow.appendChild(footerCell);
+
+    // ៦.៣ ថែម footerRow ទៅក្នុង tfoot
+    tfoot.appendChild(footerRow);
+
+    // ៧. បង្កើតធាតុ tr, និងធាតុ td(table data cell ក្រឡាទិន្នន័យ) ដាក់ក្នុងធាតុ tbody
+    users.forEach(user => {
+
+        /* tr row */
+        const row = document.createElement("tr");
+
+        /* td nameCell */
+        const nameCell = document.createElement("td");
+
+        // name property user object
+        nameCell.innerText = user.name;
+
+        /* td ageCell */
+        const ageCell = document.createElement("td");
+
+        // age property user object
+        ageCell.innerText = user.age;
+
+        /* td emailCell */
+        const emailCell = document.createElement("td");
+
+        // យកឈ្មោះអ្នកប្រើពី email property នៃ user object ដាក់ក្នុង emailCell
+        emailCell.innerText = user.email;
+
+        /* ៧.៥ ថែម nameCell, ageCell និង emailCell ជាកូនរបស់ row */
+        row.appendChild(nameCell);
+        row.appendChild(ageCell);
+        row.appendChild(emailCell);
+
+        /* ៧.៦ ថែម row ជាកូនរបស់ tbody */
+        tbody.appendChild(row);
+    });
+
+
+  </script>
+</body>
+</html>

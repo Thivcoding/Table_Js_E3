@@ -1,0 +1,94 @@
+* {margin:0; padding:0; box-sizing:border-box; }
+html, body {font:16px/1.6 Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+        
+body {
+    background: linear-gradient(135deg, #333, #ddd 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    }
+        
+.container {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+        
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+        
+.description {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+        
+.button-container { margin-bottom: 30px; }
+        
+.generate-btn {
+    background: linear-gradient(to right,#333, #666 );
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px gray;
+}
+        
+.generate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px gold;
+}
+        
+.generate-btn:active { transform: translateY(1px);}
+        
+.numbers-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+        
+.number-box { 
+    background: linear-gradient(135deg, #666 0%, #ddd 100%);
+    border-radius: 50%;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #212121;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+        
+.number-box:hover {transform: scale(1.05);}
+        
+.range-selector {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+        
+.range-selector label { color: #666; font-weight: 500; }
+        
+.range-selector input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+        
+@media (max-width: 600px) { .numbers-container { grid-template-columns: repeat(2, 1fr); } }
